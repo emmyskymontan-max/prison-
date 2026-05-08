@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prisoner Records</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+        body{
+            background: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .container{
+            width: min(1100px, 96%);
+            margin: 30px auto;
+            display: grid;
+            gap: 24px;
+        }
+        .card{
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+        }
+        h1, h3{
+            color: #38bdf8;
+            margin-bottom: 18px;
+        }
+        form {
+            display: grid;
+            gap: 16px;
+        }
+        .form-row{
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+        label{
+            display:block;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            color:#e2e8f0;
+        }
+        input, select{
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+        input:focus, select:focus{
+            outline: 2px solid #38bdf8;
+        }
+        button{
+            width: max-content;
+            padding: 12px 24px;
+            border:none;
+            border-radius: 10px;
+            background: #2563eb;
+            color:#fff;
+            cursor:pointer;
+            transition: background 0.2s ease;
+        }
+        button:hover{
+            background: #1d4ed8;
+        }
+        table{
+            width:100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        thead{
+            background: #0f172a;
+        }
+        th, td{
+            padding: 14px 12px;
+            text-align:left;
+            border-bottom: 1px solid #334155;
+        }
+        th{
+            color:#94a3b8;
+            font-weight:600;
+        }
+        tbody tr:hover{
+            background: rgba(56, 189, 248, 0.08);
+        }
+        .action-button{
+            background: #0ea5e9;
+            border:none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color:white;
+            cursor:pointer;
+        }
+        .message{
+            color: #a7f3d0;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Prisoner Management</h1>
+            <p>Add a new prisoner and see their information immediately in the prisoner list below.</p>
+            <form id="prisonerForm">
+                <div class="form-row">
+                    <div>
+                        <label for="name">Prisoner Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter name" required>
+                    </div>
+                    <div>
+                        <label for="crime">Crime</label>
+                        <input type="text" id="crime" name="crime" placeholder="Enter crime" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label for="sentence">Sentence Length</label>
+                        <input type="text" id="sentence" name="sentence" placeholder="e.g. 5 years" required>
+                    </div>
+                    <div>
+                        <label for="cell">Cell Number</label>
+                        <input type="text" id="cell" name="cell" placeholder="Enter cell number">
+                    </div>
+                </div>
+                <button type="submit">Add Prisoner</button>
+                <p class="message" id="message"></p>
+            </form>
+        </div>
+        <div class="card">
+            <h3>Prisoner List</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Crime</th>
+                        <th>Sentence</th>
+                        <th>Cell</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="inmateTable"></tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        const STORAGE_KEY = 'prisonerList';
+        const form = document.getElementById('prisonerForm');
+        const tableBody = document.getElementById('inmateTable');
+        const message = document.getElementById('message');
+        let prisoners = getStoredPrisoners();
+
+        function getStoredPrisoners() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function savePrisoners() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(prisoners));
+        }
+
+        function renderPrisonerTable() {
+            tableBody.innerHTML = '';
+            prisoners.forEach((prisoner, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${prisoner.name}</td>
+                    <td>${prisoner.crime}</td>
+                    <td>${prisoner.sentence}</td>
+                    <td>${prisoner.cell || '-'}</td>
+                    <td><button class="action-button" type="button" onclick="removePrisoner(${index})">Remove</button></td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function addPrisonerToTable(prisoner) {
+            prisoners.push(prisoner);
+            savePrisoners();
+            renderPrisonerTable();
+        }
+
+        function removePrisoner(index) {
+            prisoners.splice(index, 1);
+            savePrisoners();
+            renderPrisonerTable();
+        }
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const prisoner = {
+                name: form.name.value.trim(),
+                crime: form.crime.value.trim(),
+                sentence: form.sentence.value.trim(),
+                cell: form.cell.value.trim()
+            };
+
+            if (!prisoner.name || !prisoner.crime || !prisoner.sentence) {
+                message.textContent = 'Please complete all required fields.';
+                message.style.color = '#f87171';
+                return;
+            }
+
+            addPrisonerToTable(prisoner);
+            form.reset();
+            message.textContent = 'Prisoner information added successfully.';
+            message.style.color = '#a7f3d0';
+        });
+
+        renderPrisonerTable();
+    </script>
+</body>
+</html>

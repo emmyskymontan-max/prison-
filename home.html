@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prison Management System</title>
+
+<style>
+body{
+   margin:0;
+   font-family: Arial, sans-serif;
+   background:#0e0b0b;
+   color:white;
+}
+
+header{
+   background:#1e3a8a;
+   padding:20px;
+   text-align:center;
+}
+
+#searchInput{
+   width:300px;
+   padding:10px;
+   border-radius:8px;
+   border:none;
+}
+
+nav{
+   display:flex;
+   justify-content:center;
+   gap:20px;
+   background:#f1f5f9;
+   padding:10px;
+}
+
+nav a{
+   text-decoration:none;
+   color:black;
+   font-weight:bold;
+}
+
+.hero{
+   display:flex;
+   align-items:center;
+   justify-content:space-between;
+   padding:40px;
+   gap:20px;
+}
+
+.hero img{
+   width:50%;
+   border-radius:15px;
+}
+
+.hero p{
+   width:50%;
+   font-size:18px;
+   line-height:1.6;
+}
+
+.container{
+   display:grid;
+   grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+   gap:20px;
+   padding:30px;
+}
+
+.card{
+   background:white;
+   color:black;
+   padding:15px;
+   border-radius:10px;
+   text-align:center;
+}
+
+.card img{
+   width:100%;
+   height:180px;
+   object-fit:cover;
+   border-radius:10px;
+   transition:0.5s;
+}
+
+.card img:hover{
+   transform:scale(1.05);
+}
+
+button{
+   padding:10px 20px;
+   border:none;
+   border-radius:8px;
+   background:#1e3a8a;
+}
+
+button a{
+   color:white;
+   text-decoration:none;
+}
+
+.footer{
+   background:#0d1b2a;
+   text-align:center;
+   padding:30px;
+   margin-top:40px;
+}
+
+.footer a{
+   color:#00b4d8;
+   margin:0 10px;
+   text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+   <h1>Prison Management System</h1>   
+
+</header>
+
+<nav>
+   <a href="home.html">Home</a>
+   <a href="contact.html">Contact</a>
+   <a href="logad.html">Admin</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+   <img src="download.jpg" alt="Prison">
+   <p>
+      Prison Management System helps manage inmates, visitors, staff, and prison activities in a secure digital way.
+      It replaces traditional paper-based systems and improves efficiency, safety, and control inside the prison.
+   </p>
+</div>
+
+<!-- CARDS -->
+<div class="container">
+
+   <div class="card">
+      <img src="images.jpg" alt="Visitors">
+      <h3>Visitors System</h3>
+      <p>Visitors can book appointments and register easily.</p>
+      <button>  Click </button>
+   </div>
+
+   <div class="card">
+      <img src="images (1).jpg" alt="Security">
+      <h3>Security Control</h3>
+      <p>Improves monitoring and prison safety system.</p>
+   </div>
+
+   <div class="card">
+      <img src="Abandoned Facility.jpg" alt="Records">
+      <h3>Inmate Records</h3>
+      <p>Stores all prisoner data in a secure database.</p>
+   </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+   <h3>Prison Management System</h3>
+   <p>Secure | Smart | Efficient</p>
+
+   <a href="home.html">Home</a>
+   
+   <a href="contact.html">Contact</a>
+   <a href="logad.html">Admin</a>
+
+   <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+function searchItem() {
+   let input = document.getElementById("searchInput").value.toLowerCase();
+   console.log("Searching for:", input);
+}
+</script>
+
+</body>
+</html>

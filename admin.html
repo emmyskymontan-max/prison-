@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prison Management System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+/* LOGIN PAGE */
+#loginPage{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.login-card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+.login-card h2{
+    margin-bottom:20px;
+    color:#38bdf8;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+/* DASHBOARD */
+.dashboard{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:250px;
+    background:#111827;
+    padding:20px;
+}
+
+.sidebar h2{
+    color:#38bdf8;
+    margin-bottom:30px;
+    text-align:center;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:10px;
+    background:#1e293b;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#2563eb;
+    transform:translateX(5px);
+}
+
+/* MAIN CONTENT */
+.main-content{
+    flex:1;
+    padding:30px;
+}
+
+.main-content h1{
+    margin-bottom:20px;
+    color:#38bdf8;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.3);
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table th{
+    background:#2563eb;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    border-bottom:1px solid #334155;
+    text-align:center;
+}
+
+.delete-btn{
+    background:red;
+    padding:8px 12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.delete-btn:hover{
+    background:darkred;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <a href="home.html"><h2>🏛️ PMS</h2></a>
+        <a href="admin.html"> Dashboard</a>
+        <a href="pri.html"> Prisoners</a>
+        
+        <a href="home.html" onclick="logout()">🚪 Logout</a>
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="main-content">
+        <h1>Prison Management System</h1>
+
+        <div class="card">
+            <h3>Add Prisoner</h3>
+            <input type="text" id="name" placeholder="Full Name">
+            <input type="text" id="crime" placeholder="Crime">
+            <input type="text" id="sentence" placeholder="Sentence">
+            <input type="text" id="cell" placeholder="Cell Number">
+            <button onclick="addInmate()">Add Prisoner</button>
+        </div>
+
+      
+    </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'prisonerList';
+
+let inmates = getStoredInmates();
+renderTable();
+
+function getStoredInmates() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return stored ? JSON.parse(stored) : [];
+}
+
+function saveInmates() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(inmates));
+}
+
+// LOGIN
+function login(){
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user === "nepo" && pass === "078433"){
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("dashboard").style.display="flex";
+    } else {
+        document.getElementById("error").innerText="Invalid login!";
+    }
+}
+
+// LOGOUT
+function logout(){
+    document.getElementById("dashboard").style.display="none";
+    document.getElementById("loginPage").style.display="flex";
+}
+
+// ADD PRISONER
+function addInmate(){
+    let name = document.getElementById("name").value;
+    let crime = document.getElementById("crime").value;
+    let sentence = document.getElementById("sentence").value;
+
+    if(!name || !crime || !sentence){
+        alert("Fill all fields");
+        return;
+    }
+
+    inmates.push({name, crime, sentence});
+    saveInmates();
+    renderTable();
+
+    document.getElementById("name").value="";
+    document.getElementById("crime").value="";
+    document.getElementById("sentence").value="";
+    alert("Prisoner added and saved. Open the Prisoners page to view it.");
+}
+
+// SHOW TABLE
+function renderTable(){
+    let table = document.getElementById("inmateTable");
+    if (!table) return;
+    table.innerHTML="";
+
+    inmates.forEach((inmate,index)=>{
+        table.innerHTML += `
+        <tr>
+            <td>${inmate.name}</td>
+            <td>${inmate.crime}</td>
+            <td>${inmate.sentence}</td>
+            <td>
+                <button class="delete-btn" onclick="deleteInmate(${index})">Delete</button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+// DELETE
+function deleteInmate(index){
+    inmates.splice(index,1);
+    saveInmates();
+    renderTable();
+}
+</script>
+
+</body>
+</html>
